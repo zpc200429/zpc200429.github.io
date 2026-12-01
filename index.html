@@ -607,9 +607,11 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
 .production-assets a { color: #fff; text-underline-offset: 4px; }
 .production-assets .production-image-link {
   display: grid; place-items: center;
+  width: 100%; padding: 0; margin: 0;
   background: #fff;
   border: 1px solid rgba(255, 255, 255, .22);
   overflow: hidden;
+  cursor: zoom-in;
 }
 .production-assets img {
   display: block; width: 100%; height: 100%;
@@ -629,6 +631,13 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
 .production-assets figure.is-wide img { aspect-ratio: 3 / 2; }
 .production-assets figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; line-height: 1.5; margin-top: 8px; }
 .production-download { font-size: .875rem; }
+
+/* 资产大图预览：在页面内查看，不跳转新标签 */
+.asset-preview { width: min(1100px, 94vw); }
+.asset-preview .asset-preview-stage { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.asset-preview img { display: block; max-width: 100%; max-height: 74dvh; margin: 0; object-fit: contain; background: #fff; border: 1px solid rgba(255, 255, 255, .3); }
+.asset-preview .production-download { padding: 8px 16px; border: 1px solid #fff; color: #fff; text-decoration: none; }
+.asset-preview .production-download:hover { background: rgba(255, 255, 255, .16); }
 @media (max-width: 640px) {
   .production-assets--scene { grid-template-columns: 1fr; }
 }
@@ -916,6 +925,14 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
   <article class="production-notes" id="productionNotes" aria-label="视频制作资料" hidden></article>
 </dialog>
 
+<dialog class="portfolio-dialog work-preview asset-preview" id="assetPreview" aria-labelledby="assetPreviewTitle" lang="zh-CN">
+  <header><h2 id="assetPreviewTitle">资产预览</h2><form method="dialog"><button autofocus>返回</button></form></header>
+  <div class="asset-preview-stage">
+    <img id="assetPreviewImage" alt="">
+    <a id="assetPreviewDownload" class="production-download" href="#" download>下载原图</a>
+  </div>
+</dialog>
+
 <script src="./作品制作资料/制作资料.js"></script>
 <script src="./视频播放链接.js"></script>
 <script>
@@ -951,13 +968,24 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
   const productionNotes = document.getElementById("productionNotes");
   const reviewedNotes = window.aurenProductionData || {};
 
+  const assetPreview = document.getElementById("assetPreview");
+  const assetPreviewImage = document.getElementById("assetPreviewImage");
+  const assetPreviewTitle = document.getElementById("assetPreviewTitle");
+  const assetPreviewDownload = document.getElementById("assetPreviewDownload");
+
   function assetCard(name, src, wide) {
     const figure = create("figure", wide ? "is-wide" : "");
-    const imageLink = create("a", "production-image-link");
-    imageLink.href = src;
-    imageLink.target = "_blank";
-    imageLink.rel = "noopener";
+    const imageLink = create("button", "production-image-link");
+    imageLink.type = "button";
     imageLink.setAttribute("aria-label", "查看原图 " + name);
+    imageLink.addEventListener("click", function() {
+      assetPreviewImage.src = src;
+      assetPreviewImage.alt = name;
+      assetPreviewTitle.textContent = name;
+      assetPreviewDownload.href = src;
+      if (typeof assetPreview.showModal === "function") assetPreview.showModal();
+      else assetPreview.setAttribute("open", "");
+    });
     const image = create("img");
     image.src = src;
     image.alt = name;
