@@ -440,6 +440,9 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
 .carousel-card[aria-current="true"] { box-shadow: 0 14px 40px #080706df; }
 .carousel-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .carousel-card img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* 视频卡片：封面铺满卡片，消除上下黑边；去掉 1px 白色描边，避免画面上下出现白线 */
+.carousel-card.is-video { border: 0; background: transparent; }
+.carousel-card.is-video img { object-fit: cover; }
 .carousel-card.is-video::after {
   content: "";
   position: absolute;
