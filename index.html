@@ -465,6 +465,60 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
 .works-end { display: flex; justify-content: space-between; align-items: center; gap: 20px; border-top: 1px solid var(--sc-line); margin-top: 110px; padding-top: 26px; font: 400 10px/1.4 var(--font-mono); letter-spacing: .15em; }
 .works-end p { margin: 0; font-size: 13px; letter-spacing: .08em; }
 
+.web-work-section {
+  margin-top: clamp(40px, 7vw, 88px);
+  border-top: 1px solid var(--sc-line);
+  padding-top: 26px;
+}
+.web-work-heading { margin-bottom: 32px; }
+.web-work-heading h2 { font-size: clamp(30px, 3.4vw, 54px); }
+
+.web-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+.web-work-visual {
+  position: relative; display: block; overflow: hidden;
+  aspect-ratio: 1200 / 886;
+  border: 1px solid rgba(255, 255, 255, .42); background: #fff;
+}
+.web-work-visual::after {
+  content: "LIVE PREVIEW";
+  position: absolute; left: 14px; bottom: 14px;
+  padding: 7px 10px; background: rgba(8, 10, 15, .78); color: #fff;
+  font: 500 10px/1 var(--font-mono); letter-spacing: .18em;
+}
+.web-work-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.web-work-body { min-width: 0; }
+.web-work-badge {
+  display: inline-block; padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  font: 500 10px/1 var(--font-mono); letter-spacing: .18em;
+}
+.web-work-body h3 { margin: 22px 0 18px; font-size: clamp(28px, 3vw, 48px); line-height: 1.25; font-weight: 500; }
+.web-work-body > p { margin: 0 0 22px; font-size: 14px; line-height: 2; color: #d6dbe0; }
+.web-work-meta { display: grid; gap: 10px; margin: 0 0 28px; }
+.web-work-meta div { display: flex; gap: 14px; font-size: 12px; line-height: 1.7; }
+.web-work-meta dt { flex: none; width: 82px; color: #9ea7ae; font-family: var(--font-mono); letter-spacing: .08em; }
+.web-work-meta dd { margin: 0; }
+.web-work-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.web-work-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 20px;
+  border: 1px solid #fff; background: #fff; color: #0c0d0f;
+  font: 500 12px/1 var(--font-mono); letter-spacing: .12em;
+  text-decoration: none; cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.web-work-primary:hover, .web-work-primary:focus-visible { background: transparent; color: #fff; }
+@media (max-width: 900px) {
+  .web-work { grid-template-columns: 1fr; }
+  .web-work-visual { aspect-ratio: 16 / 10; }
+  .works-end > span { margin-left: auto; }
+}
+
 /* ===== About / personal profile dialog ===== */
 .portfolio-dialog.about-dialog {
   width: min(1220px, 96vw); max-width: none; height: min(960px, 96dvh); max-height: none;
@@ -797,6 +851,30 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
           <p>AIGC 视觉设计，涵盖品牌营销、电商产品与 IP 概念设定，多风格呈现商业创作能力。</p>
         </header>
         <div id="staticGallery"></div>
+        <section class="web-work-section" aria-label="网页作品">
+          <header class="section-heading web-work-heading">
+            <div><span class="section-kicker">WEB / LINK</span><h2>工具 · <span>网页 · 体验</span></h2></div>
+            <p>把本地工具做成可直接访问的网页作品，从素材整理到 PDF 导出，完整流程都能在浏览器里完成。</p>
+          </header>
+          <article class="web-work">
+            <a class="web-work-visual" href="https://zpc200429.github.io/material-scanner/" target="_blank" rel="noopener noreferrer" aria-label="打开材料扫描器网页版">
+              <img src="./静态作品_导出/网页作品/material-scanner.webp" alt="材料扫描器网页版界面预览" loading="lazy">
+            </a>
+            <div class="web-work-body">
+              <span class="web-work-badge">WEB APP / 2026</span>
+              <h3>材料扫描器 · 电脑网页版</h3>
+              <p>面向材料整理与 PDF 导出的本地优先网页工具。支持图片导入、批量整理、页面设置与导出预览，数据只在本地处理。</p>
+              <dl class="web-work-meta">
+                <div><dt>访问方式</dt><dd>电脑浏览器直接打开</dd></div>
+                <div><dt>功能</dt><dd>图片导入 · 材料整理 · PDF 导出</dd></div>
+                <div><dt>地址</dt><dd>zpc200429.github.io/material-scanner/</dd></div>
+              </dl>
+              <div class="web-work-actions">
+                <a class="web-work-primary" href="https://zpc200429.github.io/material-scanner/" target="_blank" rel="noopener noreferrer">打开网页 ↗</a>
+              </div>
+            </div>
+          </article>
+        </section>
         <footer class="works-end"><p>从角色设定到视觉落地，构建完整的品牌想象。</p><span>STATIC WORKS / 47 PIECES</span></footer>
       </div>
     </section>
