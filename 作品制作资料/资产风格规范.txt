@@ -1,0 +1,32 @@
+Auren 影视制作资产｜统一风格 v1
+
+总原则
+每个项目使用成片里的外形、服装、材质和主色作为还原依据。真人项目使用写实摄影质感，动画项目延续该片的美术语言。统一的是资产的机位、背景、照明、尺度和排列方式。
+每个主要人物至少选一张清楚面部的原片帧和一张能识别服装与比例的帧。场景优先选能同时看到地面、墙体与主要物件的帧。道具优先选轮廓和材质清楚的近景。
+未出现在原片里的背面、底面、墙后空间按连续性推定，注明为还原图。原片中被头盔、面罩或阴影遮住的脸保持遮挡。
+
+人物｜固定白底四宫格
+2×2 等宽等高，纯白背景，柔和中性光，低对比度阴影。同一个人、同一服装、同一身材比例。
+左上正面面部特写；右上 90° 侧面面部特写；左下正面自然站立，从颈部框到脚，头在画框外；右下背面自然站立，从颈部框到脚，头在画框外。
+仅做主要人物。服饰、发型和化妆按原片。四格不用文字、水印、装饰和戏剧性姿态。
+
+场景｜固定一对独立视图
+以原片可见布局为准，真人项目默认写实布景模型质感。使用浅中性背景、柔和光和完整的场景边界。
+先制作斜上约 45° 的全场景图，再以斜视图加原片关键帧为参考制作正上方的俯视图。两张图的房间形状或地形轮廓、主要物件位置、朝向与颜色必须一致。
+室内必要时移开顶棚及挡住视线的外墙，让整体布局可读；室外保留足够的地形边缘。每幅独立存档，不做拼图，不添加人物、字幕或水印。
+
+道具｜固定白底六宫格
+3×2 等格，纯白背景与柔和中性光，陈列一件主道具。所有视图的比例、材质、颜色一致。
+上排前、后、左，下排右、上、下。每格采用正投影方向，避免用倾斜透视替代顶部或底部。除道具在成片中原有的标记，不额外添加文字。
+
+入库核对
+核对编号与视频归属。核对人物一致性、场景两图的关键物件位置和道具的六个真实方向。存在错配、异装、视角重复或明显补画错误的版本不作为风格样板。
+
+样板｜作品 01 病房
+工具：内置 ImageGen。先以病房既有复原参考锁定布景，确认斜视图后再以该图约束俯视图。
+
+45° 斜上图提示词
+Create one locked-look production asset, landscape 4:3, from the two supplied on-set reconstruction references. Show the SAME small hospital recovery room from exactly 45 degrees down and a three-quarter turn as a complete architectural dollhouse cutaway. Photoreal film production set, not illustration. Full set footprint centered, pale neutral white studio background, subtle gray contact shadow, no graphics or typing, no people. LOCK composition of set: entrance with window on back wall left; blue privacy curtain along back right; mattress with pale blue blanket head against right wall, horizontal rail and lamp directly above, bedside cabinet at lower right, sink and two blue visitor chairs along left wall, soft cool surface colors, floor remains matte gray. Remove only ceiling and front walls to expose the complete lay-out. Restrained diffuse lighting with matte real materials, no new furniture, no wide-angle perspective, no ornate extras. Single image, no collage, no watermark.
+
+90° 俯视图提示词
+Create one standalone image, landscape 4:3, of the identical hospital set from the provided locked 45-degree model reference, camera now at exactly 90 degrees directly overhead as an orthographic plan view. Keep all furniture in precisely the same positions and orientations on the same footprint: door near back left, blue curtain along rear right, bed head toward right wall, bedside cabinet lower right, sink and two blue chairs against left. Keep original gray floor, same pale neutral white studio backdrop and restrained diffuse light. Preserve object count, materials, scale, position. Low neutral shadows only. No people, captions, watermark, collage, or graphic plan symbols. Image must show the whole layout, with no foreshortening or camera tilt.
