@@ -927,6 +927,8 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
 
 <dialog class="portfolio-dialog work-preview asset-preview" id="assetPreview" aria-labelledby="assetPreviewTitle" lang="zh-CN">
   <header><h2 id="assetPreviewTitle">资产预览</h2><form method="dialog"><button autofocus>返回</button></form></header>
+  <button class="preview-nav preview-nav--prev" type="button" data-asset-step="-1" aria-label="上一个资产"><span class="preview-nav__arrow" aria-hidden="true">←</span></button>
+  <button class="preview-nav preview-nav--next" type="button" data-asset-step="1" aria-label="下一个资产"><span class="preview-nav__arrow" aria-hidden="true">→</span></button>
   <div class="asset-preview-stage">
     <img id="assetPreviewImage" alt="">
     <a id="assetPreviewDownload" class="production-download" href="#" download>下载原图</a>
@@ -972,6 +974,21 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
   const assetPreviewImage = document.getElementById("assetPreviewImage");
   const assetPreviewTitle = document.getElementById("assetPreviewTitle");
   const assetPreviewDownload = document.getElementById("assetPreviewDownload");
+  let assetPreviewItems = [];
+  let assetPreviewIndex = 0;
+
+  function openAssetAt(index) {
+    if (!assetPreviewItems.length) return;
+    assetPreviewIndex = (index + assetPreviewItems.length) % assetPreviewItems.length;
+    const item = assetPreviewItems[assetPreviewIndex];
+    assetPreviewImage.src = item.src;
+    assetPreviewImage.alt = item.name;
+    assetPreviewTitle.textContent = item.name;
+    assetPreviewDownload.href = item.src;
+    if (typeof assetPreview.showModal === "function") {
+      if (!assetPreview.open) assetPreview.showModal();
+    } else assetPreview.setAttribute("open", "");
+  }
 
   function assetCard(name, src, wide) {
     const figure = create("figure", wide ? "is-wide" : "");
@@ -979,12 +996,11 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
     imageLink.type = "button";
     imageLink.setAttribute("aria-label", "查看原图 " + name);
     imageLink.addEventListener("click", function() {
-      assetPreviewImage.src = src;
-      assetPreviewImage.alt = name;
-      assetPreviewTitle.textContent = name;
-      assetPreviewDownload.href = src;
-      if (typeof assetPreview.showModal === "function") assetPreview.showModal();
-      else assetPreview.setAttribute("open", "");
+      const links = Array.from(productionNotes.querySelectorAll(".production-image-link"));
+      assetPreviewItems = links.map(function(link) {
+        return { name: link.querySelector("img").alt, src: link.querySelector("img").getAttribute("src") };
+      });
+      openAssetAt(links.indexOf(imageLink));
     });
     const image = create("img");
     image.src = src;
@@ -1133,11 +1149,23 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
       stepPreview(Number(button.getAttribute("data-preview-step")));
     });
   });
+  document.querySelectorAll("[data-asset-step]").forEach(function(button) {
+    button.addEventListener("click", function() {
+      openAssetAt(assetPreviewIndex + Number(button.getAttribute("data-asset-step")));
+    });
+  });
   document.addEventListener("keydown", function(event) {
-    if (!stillPreview.open && !motionPreview.open) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    const step = event.key === "ArrowRight" ? 1 : -1;
+    // 资产大图预览打开时左右键切换资产，且不误切背后的作品
+    if (assetPreview.open) {
+      event.preventDefault();
+      openAssetAt(assetPreviewIndex + step);
+      return;
+    }
+    if (!stillPreview.open && !motionPreview.open) return;
     event.preventDefault();
-    stepPreview(event.key === "ArrowRight" ? 1 : -1);
+    stepPreview(step);
   });
 
   motionPreview.addEventListener("close", function() {
