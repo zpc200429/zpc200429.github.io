@@ -1063,6 +1063,7 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
   <!-- Video -->
   <div class="hero-media-wrapper" id="mediaWrapper">
     <video id="heroVideo" muted playsinline webkit-playsinline preload="metadata"
+      poster="./hero-intro-poster.webp"
       src="./hero-intro.mp4">
     </video>
     <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -1320,7 +1321,7 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
     ["01-品牌与营销视觉", "品牌与营销视觉", [["", "brand", 18, ".webp"]]],
     ["02-电商与产品视觉", "电商与产品视觉", [
       ["创意海报", "poster", 6, ".webp"], ["创意Banner", "banner", 8, ".webp"]
-    ]],
+    ], "banner-07"],
     ["03-IP与概念设计", "IP与概念设计", [
       ["APP界面", "app", 6, ".webp", [3, 1, 2, 4, 5, 6]], ["IP插画", "illustration", 8, ".webp"],
       ["字体设计", "font-design", 1, ".webp"]
@@ -1586,7 +1587,7 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
     return element;
   }
 
-  function addCarousel(host, category, items) {
+  function addCarousel(host, category, items, startIndex) {
     const carousel = create("section", "work-carousel");
     carousel.setAttribute("aria-label", category);
     carousel.setAttribute("aria-roledescription", "轮播");
@@ -1694,11 +1695,11 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
       move(distance < 0 ? 1 : -1);
     }, { passive: true });
 
-    select(0, false);
+    select(startIndex || 0, false);
   }
 
   const staticGallery = document.getElementById("staticGallery");
-  staticCatalog.forEach(function([folder, category, groups]) {
+  staticCatalog.forEach(function([folder, category, groups, featured]) {
     const items = groups.flatMap(function([group, prefix, length, extension, order]) {
       const directory = "./静态作品_导出/" + folder + "/" + (group ? group + "/" : "");
       const sequence = Array.isArray(order) && order.length
@@ -1709,10 +1710,15 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
         const source = directory + prefix + "-" + number + extension;
         const thumbDir = "./静态作品_缩略图/" + folder + "/" + (group ? group + "/" : "");
         const thumb = thumbDir + prefix + "-" + number + ".webp";
-        return { source, cover: source, thumb: thumb, title: (group || category) + " " + number };
+        return { key: prefix + "-" + number, source, cover: source, thumb: thumb, title: (group || category) + " " + number };
       });
     });
-    addCarousel(staticGallery, category, items);
+    // 分类可指定一张优先展示的作品（形如 "banner-07"）：打开时它直接居中，
+    // 列表顺序与总数保持不变，卡片左右邻张仍是它前后那两张。
+    const startIndex = featured
+      ? Math.max(0, items.findIndex(function(item) { return item.key === featured; }))
+      : 0;
+    addCarousel(staticGallery, category, items, startIndex);
   });
 
   const motionGallery = document.getElementById("motionGallery");
@@ -1796,6 +1802,12 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
   var route = document.getElementById("routeViz");
   var portfolioLinks = document.getElementById("portfolioLinks");
   var video = document.getElementById("heroVideo");
+  // 手机端换用轻量版首屏视频（1280×714 / 0.5MB）。原版 1928×1076 有 6.9MB，
+  // 弱网（实测 32KB/s）下要下载数分钟才出画面，这段时间页面只剩渐变底色。
+  if (window.matchMedia && window.matchMedia("(max-width: 640px)").matches &&
+      !/lite/.test(video.getAttribute("src") || "")) {
+    video.setAttribute("src", "./hero-intro-lite.mp4");
+  }
   var slot = document.getElementById("videoSlot");
 
   function playExteriorScene() {
@@ -1813,6 +1825,8 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
     scene.preload = "auto";
     scene.style.opacity = "0";
     scene.style.transition = "opacity .6s ease";
+    // 慢网/首帧未就绪时先显示静态海报，避免露出 .hero 的渐变底色
+    if (video.poster) scene.poster = video.poster;
 
     var started = false;
     function start() {
