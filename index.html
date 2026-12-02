@@ -1804,9 +1804,12 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
   var video = document.getElementById("heroVideo");
   // 手机端换用轻量版首屏视频（1280×714 / 0.5MB）。原版 1928×1076 有 6.9MB，
   // 弱网（实测 32KB/s）下要下载数分钟才出画面，这段时间页面只剩渐变底色。
+  var SCENE_FULL = "./hero-intro.mp4";
+  var SCENE_LITE = "./hero-intro-lite.mp4";
+  var SCENE_POSTER = "./hero-intro-poster.webp";
   if (window.matchMedia && window.matchMedia("(max-width: 640px)").matches &&
       !/lite/.test(video.getAttribute("src") || "")) {
-    video.setAttribute("src", "./hero-intro-lite.mp4");
+    video.setAttribute("src", SCENE_LITE);
   }
   var slot = document.getElementById("videoSlot");
 
@@ -1827,6 +1830,9 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
     scene.style.transition = "opacity .6s ease";
     // 慢网/首帧未就绪时先显示静态海报，避免露出 .hero 的渐变底色
     if (video.poster) scene.poster = video.poster;
+    // 双保险：海报既挂 poster 属性也做背景图。部分手机浏览器（QQ/UC 内核）
+    // 在视频无帧时不绘制 poster，只剩一层黑底，看起来像"背景没加载"。
+    scene.style.background = "url(" + SCENE_POSTER + ") center / cover no-repeat";
 
     var started = false;
     function start() {
@@ -1847,12 +1853,21 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
     }
     scene.addEventListener("loadeddata", start, { once: true });
     scene.addEventListener("canplay", start, { once: true });
+    var fellBackToFull = false;
     scene.addEventListener("error", function() {
-      // 外景视频加载失败时，退回让主视频整段循环，保证页面不会变成静态图
+      // 轻量版取不到（部署漏传 404 / 被省流模式拦截）时先回退原片，
+      // 否则整屏只剩黑底，连海报都不会出现。
+      if (!fellBackToFull && /lite\.mp4/.test(scene.currentSrc || scene.src || "")) {
+        fellBackToFull = true;
+        scene.src = SCENE_FULL;
+        video.setAttribute("src", SCENE_FULL);
+        return;
+      }
+      // 原片也失败时，退回让主视频整段循环，保证页面不会变成静态图
       video.loop = true;
       var attempt = video.play();
       if (attempt && attempt.catch) attempt.catch(function() {});
-    }, { once: true });
+    });
     document.addEventListener("visibilitychange", function() {
       if (document.hidden) scene.pause();
       else if (!video.loop) {
