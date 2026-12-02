@@ -773,6 +773,244 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
 @media (prefers-reduced-motion: reduce) { .carousel-flip { transition: none; } }
 
 
+/* ===== MOBILE-REDESIGN-START ===== */
+/* 2026-12-02 手机端整体重排：64px 以下全部走这套规则，覆盖上文所有 ≤640px 声明。
+   目标：一屏一个重点、触摸目标 ≥44px、任何文字不被裁切、关闭/翻动控件不再压住内容。 */
+.preview-navbar { display: contents; }
+.preview-navbar .preview-nav__label { display: none; }
+
+@media (max-width: 640px) {
+  html { -webkit-text-size-adjust: 100%; }
+
+  /* ---------- 作品集弹窗：顶部渐变工具条，关闭键不再漂浮压图 ---------- */
+  .showcase { border-radius: 0; }
+  .showcase-close-wrap {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9;
+    display: flex; align-items: center; justify-content: flex-end;
+    height: 56px; padding: 0 16px;
+    background: rgba(8, 10, 15, .94);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+    pointer-events: none;
+  }
+  .showcase-close-wrap .showcase-close { pointer-events: auto; }
+  .showcase-close {
+    min-height: 38px; padding: 0 14px; font-size: 11px;
+    background: rgba(255, 255, 255, .06);
+  }
+  .showcase-works { padding: 72px 16px max(56px, env(safe-area-inset-bottom)); }
+
+  /* ---------- 章节标题 ---------- */
+  .section-heading { margin-bottom: 26px; }
+  .section-kicker { font-size: 9.5px; letter-spacing: .18em; }
+  .section-heading h2 { margin: 12px 0 0; font-size: clamp(27px, 7.6vw, 33px); line-height: 1.32; }
+  .section-heading > p { margin: 12px 0 0; font-size: 12.5px; line-height: 1.9; }
+
+  /* ---------- 轮播：卡片按图片比例撑满舞台，竖图不再被压成窄条 ---------- */
+  .work-carousel { margin-bottom: 48px; padding-top: 14px; }
+  .work-carousel h3 { margin-bottom: 6px; font-size: 17px; }
+  .carousel-stage { height: clamp(232px, 62vw, 300px); container-type: size; }
+  .carousel-card {
+    width: min(74%, 290px);
+    height: auto;
+    max-height: 88%;
+    border-radius: 12px;
+  }
+  @supports (container-type: size) {
+    .carousel-card {
+      width: min(74cqw, calc(86cqh * var(--card-ratio, .77)));
+      max-height: none;
+    }
+  }
+  /* 播放角标移到左下，避开右侧翻动键 */
+  .carousel-card.is-video::after { left: 10px; right: auto; bottom: 10px; width: 12px; height: 13px; }
+  .carousel-status { gap: 10px; padding-top: 12px; }
+  .carousel-count { font-size: 12px; }
+  /* 翻动键缩小、加重底色、贴到舞台两侧 */
+  .carousel-flip {
+    width: 36px; height: 36px; font-size: 16px;
+    background: rgba(8, 10, 15, .68);
+    border-color: rgba(255, 255, 255, .5);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .45);
+  }
+  .carousel-flip--prev { left: 2px; }
+  .carousel-flip--next { right: 2px; }
+
+  /* ---------- 网页作品 ---------- */
+  .web-work-section { margin-top: 48px; padding-top: 20px; }
+  .web-work-heading { margin-bottom: 20px; }
+  .web-work-heading h2 { font-size: clamp(26px, 7.4vw, 31px); }
+  .web-work { gap: 22px; }
+  .web-work-visual { aspect-ratio: 4 / 3; }
+  .web-work-visual::after { left: 10px; bottom: 10px; padding: 6px 8px; font-size: 9px; }
+  .web-work-body h3 { margin: 16px 0 12px; font-size: 26px; line-height: 1.3; }
+  .web-work-body > p { margin-bottom: 18px; font-size: 13px; line-height: 1.85; }
+  .web-work-meta { gap: 8px; margin-bottom: 22px; }
+  .web-work-meta div { font-size: 11.5px; }
+  .web-work-meta dt { width: 62px; font-size: 10.5px; }
+  .web-work-actions { gap: 10px; }
+  .web-work-primary { width: 100%; }
+
+  /* ---------- 关于 / 联系（作品集第三屏） ---------- */
+  .about-editorial { gap: 20px; }
+  .about-editorial h3 { font-size: clamp(26px, 7.4vw, 31px); }
+  .about-editorial p { font-size: 13px; line-height: 1.95; }
+  .about-role { margin: 18px 0; padding: 14px 0; font-size: 11.5px; line-height: 2; }
+  .about-contact { display: grid; gap: 0; margin-top: 18px; padding-top: 0; }
+  .about-contact__row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center; gap: 2px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .18);
+  }
+  .about-contact__label { font-size: 9.5px; }
+  .about-contact__value { font-size: 15px; word-break: break-word; }
+  .about-copy { min-height: 36px; padding: 0 14px; font-size: 11px; }
+  .works-end { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 48px; padding-top: 18px; }
+  .works-end > span { margin-left: 0; }
+  .works-end p { font-size: 12px; }
+
+  /* ---------- 个人介绍弹窗：改成整屏页面 ---------- */
+  .portfolio-dialog.about-dialog {
+    width: 100vw; max-width: none; height: 100dvh; max-height: none;
+    margin: 0; border: 0; border-radius: 0;
+    padding: 0 16px calc(24px + env(safe-area-inset-bottom));
+    background: rgba(8, 10, 15, .985);
+  }
+  .about-dialog__head {
+    position: sticky; top: 0; z-index: 5;
+    height: 60px; margin: 0 -16px; padding: 0 16px;
+    background: rgba(8, 10, 15, .96);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, .14);
+  }
+  .about-dialog__head .showcase-close { min-height: 36px; padding: 0 13px; font-size: 10.5px; }
+  .about-dialog__title { margin: 20px 0 16px; font-size: clamp(26px, 7.4vw, 31px); }
+  .about-profile { gap: 18px; }
+  .about-portrait { margin: 0; }
+  .about-portrait img {
+    display: block; width: auto; height: auto;
+    max-width: 100%; max-height: 300px;
+    margin: 0 auto; aspect-ratio: 3 / 4;
+  }
+  .about-portrait figcaption { margin-top: 8px; font-size: 9.5px; text-align: center; }
+  .about-profile h3 { margin-bottom: 10px; font-size: clamp(22px, 6.4vw, 27px); }
+  .about-profile p { font-size: 13.5px; line-height: 1.95; }
+  .about-experience { margin: 16px 0 12px; }
+  .about-experience__head strong { flex: 1 1 100%; font-size: 14.5px; line-height: 1.5; }
+  .about-experience__head time { font-size: 10px; letter-spacing: .1em; }
+  .about-experience ul { margin-top: 10px; padding-left: 16px; font-size: 13px; line-height: 1.85; }
+  .about-facts { margin: 14px 0; font-size: 13px; }
+  .about-facts div { grid-template-columns: 68px minmax(0, 1fr); gap: 12px; }
+  .about-facts dt { font-size: 9.5px; letter-spacing: .12em; }
+  .about-dialog__foot { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 20px; padding-top: 14px; }
+
+  /* 资产预览（仅 Pages 版有此弹窗） */
+  .asset-preview .asset-preview-stage {
+    flex: 1 1 auto; min-height: 0; justify-content: center;
+    padding: 0 16px; gap: 12px;
+  }
+  .asset-preview .production-download { order: 4; min-height: 44px; display: inline-flex; align-items: center; }
+
+  /* ---------- 作品 / 视频预览：整屏 + 底部操作条 ---------- */
+  .portfolio-dialog.work-preview {
+    width: 100vw; max-width: none; height: 100dvh; max-height: none;
+    margin: 0; border: 0; border-radius: 0; padding: 0;
+    background: #0a0d12;
+    overflow-y: auto; overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .portfolio-dialog.work-preview[open] { display: flex; flex-direction: column; }
+  .portfolio-dialog.work-preview header {
+    order: 0;
+    position: sticky; top: 0; z-index: 6;
+    align-items: center; gap: 12px;
+    padding: 12px 16px;
+    background: rgba(10, 13, 18, .96);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, .16);
+  }
+  .portfolio-dialog.work-preview header h2 { font-size: 16px; font-weight: 500; }
+  .portfolio-dialog.work-preview header button {
+    min-height: 36px; padding: 0 13px; font-size: 12px; border-radius: 999px;
+  }
+  .work-preview img, .work-preview video {
+    order: 1;
+    width: 100%; margin: 0; border-radius: 0;
+    background: #06080b;
+    max-height: 58dvh;
+  }
+  .work-preview img { max-height: 62dvh; object-fit: contain; }
+  /* 静态作品：图片在标题栏与操作条之间垂直居中，不留大片死黑 */
+  .portfolio-dialog.work-preview#workPreview[open] {
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  #workPreview header { grid-row: 1; }
+  #workPreview img {
+    grid-row: 2; align-self: center;
+    width: 100%; height: 100%; max-height: none; object-fit: contain;
+    background: transparent;
+  }
+  #workPreview .preview-navbar { grid-row: 3; margin-top: 0; }
+  #motionError { order: 1; padding: 12px 16px 0; }
+  .production-notes { order: 2; gap: 20px; margin-top: 22px; padding: 0 16px; }
+  .production-notes h3 { font-size: 17px; }
+  .production-notes p { font-size: 13px; line-height: 1.85; }
+  .production-shots li { grid-template-columns: 52px minmax(0, 1fr); gap: 10px; font-size: 12.5px; }
+  .production-shots time { font-size: 11px; }
+  .production-asset-group h4 { font-size: 15px; }
+  .production-assets figcaption { font-size: 12px; }
+
+  .preview-navbar {
+    order: 3;
+    position: sticky; bottom: 0; z-index: 6;
+    display: flex; gap: 10px;
+    margin: auto 0 0;
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    background: rgba(10, 13, 18, .97);
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  .preview-navbar .preview-nav {
+    position: static; transform: none;
+    flex: 1 1 0; width: auto; height: auto; min-height: 46px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 0 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, .09);
+    border: 1px solid rgba(255, 255, 255, .44);
+    font-size: 12px; letter-spacing: .04em;
+  }
+  .preview-navbar .preview-nav--prev { left: auto; }
+  .preview-navbar .preview-nav--next { right: auto; }
+  .preview-navbar .preview-nav__arrow { font-size: 15px; }
+  .preview-navbar .preview-nav__label { display: inline; }
+}
+
+/* 平板（641–900px）：切换按钮进入内容流，不再浮动压住说明文字 */
+@media (min-width: 641px) and (max-width: 900px) {
+  .portfolio-dialog.work-preview[open] { display: flex; flex-direction: column; }
+  .preview-navbar {
+    order: 9;
+    display: flex; justify-content: flex-end; gap: 10px;
+    margin-top: 22px; padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, .16);
+  }
+  .preview-navbar .preview-nav { position: static; transform: none; width: 52px; height: 52px; flex: none; }
+  .preview-navbar .preview-nav--prev { left: auto; }
+  .preview-navbar .preview-nav--next { right: auto; }
+  .portfolio-dialog.work-preview { padding-bottom: clamp(24px, 4vw, 40px); }
+}
+
+/* 窄机（≤380px，如 iPhone SE）再收一档，避免标题挤压换行 */
+@media (max-width: 380px) {
+  .showcase-works { padding-left: 14px; padding-right: 14px; }
+  .section-heading h2 { font-size: 26px; }
+  .carousel-stage { height: 226px; }
+  .portfolio-dialog.about-dialog { padding-left: 14px; padding-right: 14px; }
+  .about-dialog__head { margin: 0 -14px; padding: 0 14px; }
+  .about-contact__value { font-size: 14px; }
+}
+/* ===== MOBILE-REDESIGN-END ===== */
 </style>
 </head>
 <body>
@@ -1037,14 +1275,18 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
 
 <dialog class="portfolio-dialog work-preview" id="workPreview" aria-labelledby="workTitle" lang="zh-CN">
   <header><h2 id="workTitle">作品预览</h2><form method="dialog"><button autofocus>返回画廊</button></form></header>
-  <button class="preview-nav preview-nav--prev" type="button" data-preview-step="-1" aria-label="上一个作品"><span class="preview-nav__arrow" aria-hidden="true">←</span></button>
-  <button class="preview-nav preview-nav--next" type="button" data-preview-step="1" aria-label="下一个作品"><span class="preview-nav__arrow" aria-hidden="true">→</span></button>
+  <div class="preview-navbar">
+    <button class="preview-nav preview-nav--prev" type="button" data-preview-step="-1" aria-label="上一个作品"><span class="preview-nav__arrow" aria-hidden="true">←</span><span class="preview-nav__label">上一个</span></button>
+    <button class="preview-nav preview-nav--next" type="button" data-preview-step="1" aria-label="下一个作品"><span class="preview-nav__arrow" aria-hidden="true">→</span><span class="preview-nav__label">下一个</span></button>
+  </div>
   <img id="workImage" alt="">
 </dialog>
 <dialog class="portfolio-dialog work-preview" id="motionPreview" aria-labelledby="motionPreviewTitle" lang="zh-CN">
   <header><h2 id="motionPreviewTitle">视频预览</h2><form method="dialog"><button autofocus>返回列表</button></form></header>
-  <button class="preview-nav preview-nav--prev" type="button" data-preview-step="-1" aria-label="上一个作品"><span class="preview-nav__arrow" aria-hidden="true">←</span></button>
-  <button class="preview-nav preview-nav--next" type="button" data-preview-step="1" aria-label="下一个作品"><span class="preview-nav__arrow" aria-hidden="true">→</span></button>
+  <div class="preview-navbar">
+    <button class="preview-nav preview-nav--prev" type="button" data-preview-step="-1" aria-label="上一个作品"><span class="preview-nav__arrow" aria-hidden="true">←</span><span class="preview-nav__label">上一个</span></button>
+    <button class="preview-nav preview-nav--next" type="button" data-preview-step="1" aria-label="下一个作品"><span class="preview-nav__arrow" aria-hidden="true">→</span><span class="preview-nav__label">下一个</span></button>
+  </div>
   <video id="motionVideo" controls playsinline webkit-playsinline preload="auto" aria-labelledby="motionPreviewTitle"></video>
   <p id="motionError" role="status" hidden>当前浏览器无法播放此视频。</p>
   <article class="production-notes" id="productionNotes" aria-label="视频制作资料" hidden></article>
@@ -1052,8 +1294,10 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
 
 <dialog class="portfolio-dialog work-preview asset-preview" id="assetPreview" aria-labelledby="assetPreviewTitle" lang="zh-CN">
   <header><h2 id="assetPreviewTitle">资产预览</h2><form method="dialog"><button autofocus>返回</button></form></header>
-  <button class="preview-nav preview-nav--prev" type="button" data-asset-step="-1" aria-label="上一个资产"><span class="preview-nav__arrow" aria-hidden="true">←</span></button>
-  <button class="preview-nav preview-nav--next" type="button" data-asset-step="1" aria-label="下一个资产"><span class="preview-nav__arrow" aria-hidden="true">→</span></button>
+  <div class="preview-navbar">
+    <button class="preview-nav preview-nav--prev" type="button" data-preview-step="-1" aria-label="上一个作品"><span class="preview-nav__arrow" aria-hidden="true">←</span><span class="preview-nav__label">上一个</span></button>
+    <button class="preview-nav preview-nav--next" type="button" data-preview-step="1" aria-label="下一个作品"><span class="preview-nav__arrow" aria-hidden="true">→</span><span class="preview-nav__label">下一个</span></button>
+  </div>
   <div class="asset-preview-stage">
     <img id="assetPreviewImage" alt="">
     <a id="assetPreviewDownload" class="production-download" href="#" download>下载原图</a>
