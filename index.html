@@ -369,7 +369,7 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
   position: fixed; inset: 0;
   width: 100vw; height: 100dvh;
   max-width: none; max-height: none;
-  margin: 0; padding: 0; border: 0; border-radius: 0;
+  margin: 0; padding: 0; border: 0; border-radius: var(--ui-radius-lg);
   background: rgba(8, 10, 15, .92); color: #fff;
   overflow: hidden;
   font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -383,7 +383,7 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
 .showcase-close-wrap { position: absolute; top: 20px; right: clamp(16px, 5.5vw, 84px); z-index: 8; }
 .showcase-close {
   min-height: 38px; padding: 0 18px;
-  border: 1px solid #fff; border-radius: 0;
+  border: 1px solid #fff; border-radius: 999px;
   background: rgba(12, 15, 22, .32); color: #fff;
   font: 500 11px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase;
   cursor: pointer; transition: color .2s, background .2s, border-color .2s;
@@ -523,7 +523,7 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
 .portfolio-dialog.about-dialog {
   width: min(1220px, 96vw); max-width: none; height: min(960px, 96dvh); max-height: none;
   padding: clamp(18px, 2.5vw, 34px);
-  border: 1px solid #fff; border-radius: 0;
+  border: 1px solid #fff; border-radius: var(--ui-radius-lg);
   background: rgba(8, 10, 15, .88); color: #fff;
   font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
   overflow: hidden;
@@ -597,7 +597,7 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
 .portfolio-dialog.work-preview {
   width: min(1240px, 94vw); max-width: none; max-height: 92vh;
   padding: clamp(24px, 4vw, 48px);
-  border: 1px solid #fff; border-radius: 0;
+  border: 1px solid #fff; border-radius: var(--ui-radius-lg);
   background: rgba(12, 15, 22, .94); color: #fff;
   font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
@@ -614,7 +614,7 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
   display: flex; align-items: center; justify-content: center;
   width: clamp(48px, 4.4vw, 58px); height: clamp(48px, 4.4vw, 58px); padding: 0;
   transform: translateY(-50%);
-  border: 1px solid rgba(255, 255, 255, .72); border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, .72); border-radius: 50%;
   background: rgba(12, 15, 22, .86); color: #fff;
   cursor: pointer;
   transition: background .2s ease, border-color .2s ease, opacity .2s ease;
@@ -636,7 +636,7 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
   /* 底部留出空间，避免切换按钮压住作品说明文字 */
   .portfolio-dialog.work-preview { padding-bottom: 72px; }
 }
-.work-preview img, .work-preview video { width: 100%; max-height: 68dvh; margin: 18px 0 0; object-fit: contain; background: rgba(8, 10, 15, .5); border-radius: 0; }
+.work-preview img, .work-preview video { width: 100%; max-height: 68dvh; margin: 18px 0 0; object-fit: contain; background: rgba(8, 10, 15, .5); border-radius: var(--ui-radius); }
 .production-notes { display: grid; gap: 26px; margin-top: 30px; }
 .production-notes[hidden] { display: none; }
 .production-notes section { padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .6); }
@@ -718,6 +718,96 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
   .hero-email { right: 16px; }
   .hero-email input { width: auto; flex: 1; }
 }
+
+/* ===== 2026-12-02 升级：统一圆角 / 轮播翻动按钮 / 视频音量控件 ===== */
+:root {
+  --ui-radius: 14px;
+  --ui-radius-lg: 20px;
+}
+/* 原本没有圆角声明的元素统一补上，避免任何直角 */
+.gallery-grid button,
+.motion-list button,
+.about-portrait img,
+.production-assets .production-image-link,
+.production-assets img,
+.web-work-visual,
+.web-work-visual img,
+.web-work-badge,
+.web-work-primary,
+.web-work-secondary,
+.asset-preview img,
+.asset-preview .production-download { border-radius: var(--ui-radius); }
+.web-work-visual::after { border-radius: 6px; }
+.portfolio-dialog.work-preview .preview-nav { border-radius: 50%; }
+
+/* 轮播左右翻动按钮：位于卡片两侧空白（截图红圈位置） */
+.carousel-flip {
+  position: absolute; top: 50%; z-index: 6;
+  display: grid; place-items: center;
+  width: clamp(44px, 4.2vw, 58px); height: clamp(44px, 4.2vw, 58px);
+  padding: 0; transform: translateY(-50%);
+  border: 1px solid rgba(255, 255, 255, .72); border-radius: 50%;
+  background: rgba(12, 15, 22, .5); color: #fff;
+  font: 400 22px/1 var(--font-mono);
+  cursor: pointer;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: background .2s, border-color .2s, transform .2s, box-shadow .2s;
+}
+.carousel-flip:hover, .carousel-flip:focus-visible {
+  background: rgba(255, 255, 255, .18); border-color: #fff;
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+}
+.carousel-flip:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.carousel-flip--prev { left: clamp(6px, 2.2vw, 30px); }
+.carousel-flip--next { right: clamp(6px, 2.2vw, 30px); }
+.carousel-flip__arrow { display: block; transition: transform .2s; }
+.carousel-flip--prev:hover .carousel-flip__arrow { transform: translateX(-3px); }
+.carousel-flip--next:hover .carousel-flip__arrow { transform: translateX(3px); }
+@media (max-width: 640px) {
+  .carousel-flip { width: 40px; height: 40px; font-size: 18px; }
+  .carousel-flip--prev { left: 4px; }
+  .carousel-flip--next { right: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .carousel-flip { transition: none; } }
+
+/* 视频自定义音量控件：不依赖浏览器原生控件，手机端也能调节 */
+.motion-volume {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
+  margin-top: 16px; padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, .4); border-radius: var(--ui-radius);
+  background: rgba(255, 255, 255, .05);
+  font: 400 11px/1.4 var(--font-mono); letter-spacing: .06em;
+}
+.portfolio-dialog .motion-volume__toggle {
+  flex: none; display: grid; place-items: center;
+  width: 34px; height: 34px; min-height: 34px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, .6); border-radius: 50%;
+  background: transparent; color: #fff; cursor: pointer;
+}
+.motion-volume.is-muted .mv-waves { display: none; }
+.motion-volume:not(.is-muted) .mv-mute { display: none; }
+.motion-volume__range {
+  flex: 1 1 160px; min-width: 120px; accent-color: #fff; cursor: pointer;
+}
+.motion-volume__value { flex: none; min-width: 42px; text-align: right; color: #d6dbe0; }
+.portfolio-dialog .motion-volume__enable {
+  min-height: 0; padding: 8px 14px;
+  border: 1px solid #fff; border-radius: 999px;
+  background: #fff; color: #0c0d0f;
+  font: 500 11px/1 var(--font-mono); letter-spacing: .08em; cursor: pointer;
+}
+.motion-volume__enable:hover { background: rgba(255, 255, 255, .8); }
+.motion-volume__hint {
+  padding: 7px 10px; border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 999px; color: #d6dbe0;
+}
+.motion-volume [hidden] { display: none !important; }
+@media (max-width: 900px) {
+  .motion-volume { gap: 8px; padding: 9px 11px; }
+  .motion-volume__range { flex-basis: 110px; }
+}
+
 </style>
 </head>
 <body>
@@ -999,6 +1089,19 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
   <button class="preview-nav preview-nav--prev" type="button" data-preview-step="-1" aria-label="上一个作品"><span class="preview-nav__arrow" aria-hidden="true">←</span></button>
   <button class="preview-nav preview-nav--next" type="button" data-preview-step="1" aria-label="下一个作品"><span class="preview-nav__arrow" aria-hidden="true">→</span></button>
   <video id="motionVideo" controls playsinline webkit-playsinline preload="auto" aria-labelledby="motionPreviewTitle"></video>
+  <div class="motion-volume" id="motionVolume" role="group" aria-label="音量控制">
+    <button class="motion-volume__toggle" id="motionVolumeToggle" type="button" aria-label="静音 / 取消静音">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path class="mv-speaker" d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+        <path class="mv-waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path class="mv-mute" d="M17 9l5 6M22 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <input class="motion-volume__range" id="motionVolumeRange" type="range" min="0" max="1" step="0.01" value="1" aria-label="音量">
+    <span class="motion-volume__value" id="motionVolumeValue">100%</span>
+    <button class="motion-volume__enable" id="motionVolumeEnable" type="button" hidden>开启声音</button>
+    <span class="motion-volume__hint" id="motionVolumeHint" hidden>该作品无原声 · 音量控件已启用</span>
+  </div>
   <p id="motionError" role="status" hidden>当前浏览器无法播放此视频。</p>
   <article class="production-notes" id="productionNotes" aria-label="视频制作资料" hidden></article>
 </dialog>
@@ -1047,6 +1150,89 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
   const motionError = document.getElementById("motionError");
   const productionNotes = document.getElementById("productionNotes");
   const reviewedNotes = window.aurenProductionData || {};
+
+  /* ===== 2026-12-02：视频自定义音量 + 点击空白退出观看 ===== */
+  var silentWorks = { "1": true, "20": true };
+  var userVolume = 1;
+  var userMuted = false;
+  var soundBlocked = false;
+  var motionVolume = document.getElementById("motionVolume");
+  var motionVolumeToggle = document.getElementById("motionVolumeToggle");
+  var motionVolumeRange = document.getElementById("motionVolumeRange");
+  var motionVolumeValue = document.getElementById("motionVolumeValue");
+  var motionVolumeEnable = document.getElementById("motionVolumeEnable");
+  var motionVolumeHint = document.getElementById("motionVolumeHint");
+
+  function syncVolumeUI() {
+    if (!motionVolume || !motionVolumeRange) return;
+    var muted = motionVideo.muted || motionVideo.volume === 0;
+    var effective = motionVideo.muted ? 0 : motionVideo.volume;
+    motionVolumeRange.value = String(effective);
+    motionVolumeValue.textContent = Math.round(effective * 100) + "%";
+    motionVolume.classList.toggle("is-muted", muted);
+    motionVolumeToggle.setAttribute("aria-label", muted ? "取消静音" : "静音");
+    motionVolumeEnable.hidden = !(soundBlocked && motionVideo.muted);
+  }
+  function applyUserVolume() {
+    motionVideo.volume = userVolume;
+    motionVideo.muted = userMuted;
+    syncVolumeUI();
+  }
+  function resumeWithSound() {
+    if (userVolume === 0) userVolume = 0.8;
+    userMuted = false;
+    motionVideo.muted = false;
+    motionVideo.volume = userVolume;
+    soundBlocked = false;
+    if (motionVideo.paused) {
+      var attempt = motionVideo.play();
+      if (attempt && attempt.catch) attempt.catch(function() {});
+    }
+    syncVolumeUI();
+  }
+  if (motionVolumeToggle) motionVolumeToggle.addEventListener("click", function() {
+    if (motionVideo.muted || motionVideo.volume === 0) resumeWithSound();
+    else { userMuted = true; motionVideo.muted = true; syncVolumeUI(); }
+  });
+  if (motionVolumeRange) motionVolumeRange.addEventListener("input", function() {
+    userVolume = Number(this.value);
+    userMuted = userVolume === 0;
+    motionVideo.muted = userMuted;
+    motionVideo.volume = userVolume;
+    soundBlocked = false;
+    if (!userMuted && motionVideo.paused) {
+      var attempt = motionVideo.play();
+      if (attempt && attempt.catch) attempt.catch(function() {});
+    }
+    syncVolumeUI();
+  });
+  if (motionVolumeEnable) motionVolumeEnable.addEventListener("click", resumeWithSound);
+  motionVideo.addEventListener("volumechange", syncVolumeUI);
+  syncVolumeUI();
+
+  (function enableLightboxDismiss() {
+    function dismiss(dialog) {
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    }
+    ["workPreview", "motionPreview", "assetPreview"].forEach(function(id) {
+      var dialog = document.getElementById(id);
+      if (!dialog) return;
+      dialog.addEventListener("click", function(event) {
+        var target = event.target;
+        if (target === dialog) { dismiss(dialog); return; }
+        if (target.closest && target.closest("button, a, input, video, img, header, .production-notes, .asset-preview-stage, .motion-volume")) return;
+        dismiss(dialog);
+      });
+    });
+    ["showcase", "aboutDialog"].forEach(function(id) {
+      var dialog = document.getElementById(id);
+      if (!dialog) return;
+      dialog.addEventListener("click", function(event) {
+        if (event.target === dialog) dismiss(dialog);
+      });
+    });
+  })();
 
   const assetPreview = document.getElementById("assetPreview");
   const assetPreviewImage = document.getElementById("assetPreviewImage");
@@ -1166,7 +1352,7 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
   }
 
   function attemptVideoPlay() {
-    motionVideo.muted = false;
+    applyUserVolume();
     const attempt = motionVideo.play();
     if (!attempt || !attempt.catch) return;
     attempt.catch(function(error) {
@@ -1174,6 +1360,8 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
       if (error && error.name === "AbortError") return;
       // 有声自动播放被浏览器拦截时退回静音播放，保证打开就能看到画面
       motionVideo.muted = true;
+      soundBlocked = true;
+      syncVolumeUI();
       const mutedAttempt = motionVideo.play();
       if (mutedAttempt && mutedAttempt.catch) {
         mutedAttempt.catch(function() {
@@ -1191,7 +1379,9 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
       motionError.hidden = true;
       motionVideo.pause();
       motionVideo.poster = item.cover;
-      motionVideo.muted = false;
+      applyUserVolume();
+      soundBlocked = false;
+      if (motionVolumeHint) motionVolumeHint.hidden = !silentWorks[String(item.number)];
       motionVideo.src = item.source;
       renderProductionNotes(reviewedNotes[item.number]);
       motionPreview.scrollTop = 0;
@@ -1273,6 +1463,15 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
     const count = create("span", "carousel-count");
     const title = create("span");
     status.append(count, title);
+    const flipPrev = create("button", "carousel-flip carousel-flip--prev");
+    flipPrev.type = "button";
+    flipPrev.setAttribute("aria-label", "上一张 · " + category);
+    flipPrev.append(create("span", "carousel-flip__arrow", "←"));
+    const flipNext = create("button", "carousel-flip carousel-flip--next");
+    flipNext.type = "button";
+    flipNext.setAttribute("aria-label", "下一张 · " + category);
+    flipNext.append(create("span", "carousel-flip__arrow", "→"));
+    stage.append(flipPrev, flipNext);
     carousel.append(create("h3", "", category), stage, status);
     host.append(carousel);
 
@@ -1338,11 +1537,13 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
     function move(offset) {
       select(selected + offset);
     }
+    flipPrev.addEventListener("click", function() { move(-1); });
+    flipNext.addEventListener("click", function() { move(1); });
 
     carousel.addEventListener("keydown", function(event) {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
-      const cardHadFocus = stage.contains(document.activeElement);
+      const cardHadFocus = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains("carousel-card");
       move(event.key === "ArrowLeft" ? -1 : 1);
       if (cardHadFocus) cards[selected].card.focus({ preventScroll: true });
     });
