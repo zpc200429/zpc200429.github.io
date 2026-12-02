@@ -782,6 +782,14 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
 @media (max-width: 640px) {
   html { -webkit-text-size-adjust: 100%; }
 
+  /* ---------- 首屏：车内 HUD 与灯带按 1928×1076 横屏构图定位，竖屏下宽度被算成
+     max(100cqw, 100cqh*1.79)=1512px（左右各溢出 561px），灯带落到屏幕下方变成两条断线、
+     左边缘还会留一小块残片 → 竖屏直接关闭，交给视频本身的车舱画面 ---------- */
+  .hud-glass, .cabin-light { display: none; }
+  /* 滚动叙事大字「Effortless. / Anywhere.」在 11vw 下宽 407px，比 390 屏还宽 17px，
+     两侧被裁 → 收一档（390 下约 348px） */
+  :root { --story-word-size: clamp(26px, 9.4vw, 52px); }
+
   /* ---------- 作品集弹窗：顶部渐变工具条，关闭键不再漂浮压图 ---------- */
   .showcase { border-radius: 0; }
   .showcase-close-wrap {
