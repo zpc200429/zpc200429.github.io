@@ -481,7 +481,8 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
 }
 .web-work-visual {
   position: relative; display: block; overflow: hidden;
-  aspect-ratio: 976 / 520;
+  width: 89.6%; margin-left: auto;
+  aspect-ratio: 1185 / 716;
   border: 1px solid rgba(255, 255, 255, .42); background: #fff;
 }
 .web-work-visual::after {
@@ -515,7 +516,7 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
 .web-work-primary:hover, .web-work-primary:focus-visible { background: transparent; color: #fff; }
 @media (max-width: 900px) {
   .web-work { grid-template-columns: 1fr; }
-  .web-work-visual { aspect-ratio: 16 / 10; }
+  .web-work-visual { width: 100%; margin-left: 0; aspect-ratio: 16 / 10; }
   .works-end > span { margin-left: auto; }
 }
 
@@ -1069,8 +1070,8 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
       ["创意海报", "poster", 6, ".webp"], ["创意Banner", "banner", 8, ".webp"]
     ]],
     ["03-IP与概念设计", "IP与概念设计", [
-      ["IP插画", "illustration", 8, ".webp"], ["字体设计", "font-design", 1, ".webp"],
-      ["APP界面", "app", 6, ".webp"]
+      ["APP界面", "app", 6, ".webp", [3, 1, 2, 4, 5, 6]], ["IP插画", "illustration", 8, ".webp"],
+      ["字体设计", "font-design", 1, ".webp"]
     ]]
   ];
   const motionCatalog = [
@@ -1446,10 +1447,13 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
 
   const staticGallery = document.getElementById("staticGallery");
   staticCatalog.forEach(function([folder, category, groups]) {
-    const items = groups.flatMap(function([group, prefix, length, extension]) {
+    const items = groups.flatMap(function([group, prefix, length, extension, order]) {
       const directory = "./静态作品_导出/" + folder + "/" + (group ? group + "/" : "");
-      return Array.from({ length }, function(_, index) {
-        const number = String(index + 1).padStart(2, "0");
+      const sequence = Array.isArray(order) && order.length
+        ? order
+        : Array.from({ length }, function(_, index) { return index + 1; });
+      return sequence.map(function(value) {
+        const number = String(value).padStart(2, "0");
         const source = directory + prefix + "-" + number + extension;
         const thumbDir = "./静态作品_缩略图/" + folder + "/" + (group ? group + "/" : "");
         const thumb = thumbDir + prefix + "-" + number + ".webp";
