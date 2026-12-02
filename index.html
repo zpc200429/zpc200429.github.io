@@ -771,42 +771,6 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
 }
 @media (prefers-reduced-motion: reduce) { .carousel-flip { transition: none; } }
 
-/* 视频自定义音量控件：不依赖浏览器原生控件，手机端也能调节 */
-.motion-volume {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
-  margin-top: 16px; padding: 10px 14px;
-  border: 1px solid rgba(255, 255, 255, .4); border-radius: var(--ui-radius);
-  background: rgba(255, 255, 255, .05);
-  font: 400 11px/1.4 var(--font-mono); letter-spacing: .06em;
-}
-.portfolio-dialog .motion-volume__toggle {
-  flex: none; display: grid; place-items: center;
-  width: 34px; height: 34px; min-height: 34px; padding: 0;
-  border: 1px solid rgba(255, 255, 255, .6); border-radius: 50%;
-  background: transparent; color: #fff; cursor: pointer;
-}
-.motion-volume.is-muted .mv-waves { display: none; }
-.motion-volume:not(.is-muted) .mv-mute { display: none; }
-.motion-volume__range {
-  flex: 1 1 160px; min-width: 120px; accent-color: #fff; cursor: pointer;
-}
-.motion-volume__value { flex: none; min-width: 42px; text-align: right; color: #d6dbe0; }
-.portfolio-dialog .motion-volume__enable {
-  min-height: 0; padding: 8px 14px;
-  border: 1px solid #fff; border-radius: 999px;
-  background: #fff; color: #0c0d0f;
-  font: 500 11px/1 var(--font-mono); letter-spacing: .08em; cursor: pointer;
-}
-.motion-volume__enable:hover { background: rgba(255, 255, 255, .8); }
-.motion-volume__hint {
-  padding: 7px 10px; border: 1px solid rgba(255, 255, 255, .35);
-  border-radius: 999px; color: #d6dbe0;
-}
-.motion-volume [hidden] { display: none !important; }
-@media (max-width: 900px) {
-  .motion-volume { gap: 8px; padding: 9px 11px; }
-  .motion-volume__range { flex-basis: 110px; }
-}
 
 </style>
 </head>
@@ -1002,10 +966,6 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
                 <button class="about-copy" type="button" data-copy="zpc18249402892">复制</button>
               </div>
               <div class="about-contact__row">
-                <div><span class="about-contact__label">QQ 号 / QQ</span><span class="about-contact__value">2177977631</span></div>
-                <button class="about-copy" type="button" data-copy="2177977631">复制</button>
-              </div>
-              <div class="about-contact__row">
                 <div><span class="about-contact__label">邮箱 / EMAIL</span><span class="about-contact__value">zpc1234562022@163.com</span></div>
                 <button class="about-copy" type="button" data-copy="zpc1234562022@163.com">复制</button>
               </div>
@@ -1064,10 +1024,6 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
           <button class="about-copy" type="button" data-copy="zpc18249402892">复制</button>
         </div>
         <div class="about-contact__row">
-          <div><span class="about-contact__label">QQ 号 / QQ</span><span class="about-contact__value">2177977631</span></div>
-          <button class="about-copy" type="button" data-copy="2177977631">复制</button>
-        </div>
-        <div class="about-contact__row">
           <div><span class="about-contact__label">邮箱 / EMAIL</span><span class="about-contact__value">zpc1234562022@163.com</span></div>
           <button class="about-copy" type="button" data-copy="zpc1234562022@163.com">复制</button>
         </div>
@@ -1089,19 +1045,6 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
   <button class="preview-nav preview-nav--prev" type="button" data-preview-step="-1" aria-label="上一个作品"><span class="preview-nav__arrow" aria-hidden="true">←</span></button>
   <button class="preview-nav preview-nav--next" type="button" data-preview-step="1" aria-label="下一个作品"><span class="preview-nav__arrow" aria-hidden="true">→</span></button>
   <video id="motionVideo" controls playsinline webkit-playsinline preload="auto" aria-labelledby="motionPreviewTitle"></video>
-  <div class="motion-volume" id="motionVolume" role="group" aria-label="音量控制">
-    <button class="motion-volume__toggle" id="motionVolumeToggle" type="button" aria-label="静音 / 取消静音">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-        <path class="mv-speaker" d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
-        <path class="mv-waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        <path class="mv-mute" d="M17 9l5 6M22 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-    </button>
-    <input class="motion-volume__range" id="motionVolumeRange" type="range" min="0" max="1" step="0.01" value="1" aria-label="音量">
-    <span class="motion-volume__value" id="motionVolumeValue">100%</span>
-    <button class="motion-volume__enable" id="motionVolumeEnable" type="button" hidden>开启声音</button>
-    <span class="motion-volume__hint" id="motionVolumeHint" hidden>该作品无原声 · 音量控件已启用</span>
-  </div>
   <p id="motionError" role="status" hidden>当前浏览器无法播放此视频。</p>
   <article class="production-notes" id="productionNotes" aria-label="视频制作资料" hidden></article>
 </dialog>
@@ -1151,64 +1094,6 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
   const productionNotes = document.getElementById("productionNotes");
   const reviewedNotes = window.aurenProductionData || {};
 
-  /* ===== 2026-12-02：视频自定义音量 + 点击空白退出观看 ===== */
-  var silentWorks = { "1": true, "20": true };
-  var userVolume = 1;
-  var userMuted = false;
-  var soundBlocked = false;
-  var motionVolume = document.getElementById("motionVolume");
-  var motionVolumeToggle = document.getElementById("motionVolumeToggle");
-  var motionVolumeRange = document.getElementById("motionVolumeRange");
-  var motionVolumeValue = document.getElementById("motionVolumeValue");
-  var motionVolumeEnable = document.getElementById("motionVolumeEnable");
-  var motionVolumeHint = document.getElementById("motionVolumeHint");
-
-  function syncVolumeUI() {
-    if (!motionVolume || !motionVolumeRange) return;
-    var muted = motionVideo.muted || motionVideo.volume === 0;
-    var effective = motionVideo.muted ? 0 : motionVideo.volume;
-    motionVolumeRange.value = String(effective);
-    motionVolumeValue.textContent = Math.round(effective * 100) + "%";
-    motionVolume.classList.toggle("is-muted", muted);
-    motionVolumeToggle.setAttribute("aria-label", muted ? "取消静音" : "静音");
-    motionVolumeEnable.hidden = !(soundBlocked && motionVideo.muted);
-  }
-  function applyUserVolume() {
-    motionVideo.volume = userVolume;
-    motionVideo.muted = userMuted;
-    syncVolumeUI();
-  }
-  function resumeWithSound() {
-    if (userVolume === 0) userVolume = 0.8;
-    userMuted = false;
-    motionVideo.muted = false;
-    motionVideo.volume = userVolume;
-    soundBlocked = false;
-    if (motionVideo.paused) {
-      var attempt = motionVideo.play();
-      if (attempt && attempt.catch) attempt.catch(function() {});
-    }
-    syncVolumeUI();
-  }
-  if (motionVolumeToggle) motionVolumeToggle.addEventListener("click", function() {
-    if (motionVideo.muted || motionVideo.volume === 0) resumeWithSound();
-    else { userMuted = true; motionVideo.muted = true; syncVolumeUI(); }
-  });
-  if (motionVolumeRange) motionVolumeRange.addEventListener("input", function() {
-    userVolume = Number(this.value);
-    userMuted = userVolume === 0;
-    motionVideo.muted = userMuted;
-    motionVideo.volume = userVolume;
-    soundBlocked = false;
-    if (!userMuted && motionVideo.paused) {
-      var attempt = motionVideo.play();
-      if (attempt && attempt.catch) attempt.catch(function() {});
-    }
-    syncVolumeUI();
-  });
-  if (motionVolumeEnable) motionVolumeEnable.addEventListener("click", resumeWithSound);
-  motionVideo.addEventListener("volumechange", syncVolumeUI);
-  syncVolumeUI();
 
   (function enableLightboxDismiss() {
     function dismiss(dialog) {
@@ -1221,7 +1106,7 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
       dialog.addEventListener("click", function(event) {
         var target = event.target;
         if (target === dialog) { dismiss(dialog); return; }
-        if (target.closest && target.closest("button, a, input, video, img, header, .production-notes, .asset-preview-stage, .motion-volume")) return;
+        if (target.closest && target.closest("button, a, input, video, img, header, .production-notes, .asset-preview-stage")) return;
         dismiss(dialog);
       });
     });
@@ -1352,7 +1237,6 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
   }
 
   function attemptVideoPlay() {
-    applyUserVolume();
     const attempt = motionVideo.play();
     if (!attempt || !attempt.catch) return;
     attempt.catch(function(error) {
@@ -1360,8 +1244,6 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
       if (error && error.name === "AbortError") return;
       // 有声自动播放被浏览器拦截时退回静音播放，保证打开就能看到画面
       motionVideo.muted = true;
-      soundBlocked = true;
-      syncVolumeUI();
       const mutedAttempt = motionVideo.play();
       if (mutedAttempt && mutedAttempt.catch) {
         mutedAttempt.catch(function() {
@@ -1379,9 +1261,6 @@ html, body, dialog, * { scrollbar-width: none; -ms-overflow-style: none; }
       motionError.hidden = true;
       motionVideo.pause();
       motionVideo.poster = item.cover;
-      applyUserVolume();
-      soundBlocked = false;
-      if (motionVolumeHint) motionVolumeHint.hidden = !silentWorks[String(item.number)];
       motionVideo.src = item.source;
       renderProductionNotes(reviewedNotes[item.number]);
       motionPreview.scrollTop = 0;
